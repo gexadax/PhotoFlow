@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Album Organizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 id="appTitle">Photo Album Organizer</h1>
+            <div class="header-controls">
+                <button class="language-toggle" id="languageToggle">Русский</button>
+                <button class="create-album-btn" id="createAlbumBtn" aria-label="Create new photo album">Create New Album</button>
+            </div>
+        </header>
+        
+        <main class="main-content" role="main">
+            <div class="albums-grid" id="albumsGrid" role="grid" aria-label="Photo albums">
+                <!-- Albums will be dynamically added here -->
+            </div>
+        </main>
+        
+        <!-- Modal for creating new albums -->
+        <div class="modal" id="createAlbumModal" role="dialog" aria-labelledby="createAlbumModalTitle" aria-modal="true">
+            <div class="modal-content">
+                <button class="close-btn" id="closeModalBtn" aria-label="Close create album dialog">&times;</button>
+                <h2 id="createAlbumModalTitle">Create New Album</h2>
+                <form id="createAlbumForm">
+                    <label for="albumName" id="albumNameLabel">Album Name:</label>
+                    <input type="text" id="albumName" required aria-describedby="albumNameHelp">
+                    <div id="albumNameHelp" class="sr-only">Enter a descriptive name for your photo album</div>
+                    
+                    <label for="albumDate" id="albumDateLabel">Date:</label>
+                    <input type="date" id="albumDate" required aria-describedby="albumDateHelp">
+                    <div id="albumDateHelp" class="sr-only">Choose the date this album represents</div>
+                    
+                    <div class="form-buttons">
+                        <button type="submit" id="createAlbumSubmit" aria-describedby="createAlbumSubmitHelp">Create Album</button>
+                        <div id="createAlbumSubmitHelp" class="sr-only">Creates the album and closes this dialog</div>
+                        <button type="button" id="cancelBtn" aria-label="Cancel album creation">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modal for viewing album photos -->
+        <div class="modal" id="albumViewModal" role="dialog" aria-labelledby="albumTitle" aria-modal="true">
+            <div class="modal-content album-view">
+                <button class="close-btn" id="closeAlbumViewBtn" aria-label="Close album view">&times;</button>
+                <div class="album-header">
+                    <div>
+                        <h2 id="albumTitle"></h2>
+                        <p id="albumDateDisplay"></p>
+                    </div>
+                    <div class="upload-controls">
+                        <input type="file" id="photoUpload" multiple accept="image/*" aria-describedby="photoUploadHelp">
+                        <div id="photoUploadHelp" class="sr-only">Select one or more image files to add to this album</div>
+                        <button class="upload-btn" id="uploadBtn" aria-label="Select photos to upload">Add Photos</button>
+                    </div>
+                </div>
+                <div class="photos-grid" id="photosGrid" role="grid" aria-label="Photos in album">
+                    <!-- Photos will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fullscreen photo viewer modal -->
+        <div class="modal fullscreen-modal" id="photoViewerModal" role="dialog" aria-labelledby="photoName" aria-modal="true">
+            <div class="photo-viewer-content">
+                <button class="close-btn" id="closePhotoViewerBtn" aria-label="Close photo viewer">&times;</button>
+                <button class="nav-btn prev-btn" id="prevPhotoBtn" aria-label="Previous photo">
+                    <span aria-hidden="true">&#8249;</span>
+                </button>
+                <button class="nav-btn next-btn" id="nextPhotoBtn" aria-label="Next photo">
+                    <span aria-hidden="true">&#8250;</span>
+                </button>
+                <img id="fullscreenPhoto" alt="Fullscreen photo view" role="img">
+                <div class="photo-info" role="status" aria-live="polite">
+                    <span id="photoName"></span>
+                    <span id="photoIndex"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/browser-main.js"></script>
+</body>
+</html>
